@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armaan Dadhania | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .bento-card { @apply bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all; }
+        .gradient-text { @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500 font-bold; }
+        body { background-color: #f8fafc; }
+    </style>
+</head>
+<body class="text-gray-800 font-sans">
+
+    <header class="max-w-6xl mx-auto px-6 pt-20 pb-10 text-center">
+        <h1 class="text-5xl font-extrabold tracking-tight mb-4">Armaan <span class="gradient-text">Dadhania</span></h1>
+        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+            Aspiring Business Leader & Marketing Strategist. 
+            DECA ICDC Qualifier | JV Soccer Captain | Marketing Research & Economics Student.
+        </p>
+        <div class="mt-6 flex justify-center gap-4">
+            <span class="bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-sm font-medium">Cary, NC</span>
+            <span class="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full text-sm font-medium">Class of 2028</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pb-20">
+        
+        <section class="md:col-span-2 space-y-6">
+            <h2 class="text-2xl font-bold px-2">Leadership & Impact</h2>
+            
+            <div class="bento-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-blue-600">DECA</h3>
+                    <span class="text-sm font-semibold text-gray-400">Campaigns & Challenges Director</span>
+                </div>
+                <ul class="list-disc ml-5 space-y-2 text-gray-600">
+                    <li>Led workshops for 75+ students on competitive challenges.</li>
+                    <li>Orchestrated Freshmen Orientation 2025 to streamline member onboarding.</li>
+                    <li>Key presenter for the February Presentation Workshop.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-blue-600">Fly To The World</h3>
+                    <span class="text-sm font-semibold text-gray-400">Social Media Manager & Outreach</span>
+                </div>
+                <ul class="list-disc ml-5 space-y-2 text-gray-600">
+                    <li>Managed presence for 2,700+ followers.</li>
+                    <li>Hosted virtual tax seminars for students in Brooklyn, NY.</li>
+                </ul>
+            </div>
+
+            <div class="bento-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-blue-600">Theramed</h3>
+                    <span class="text-sm font-semibold text-gray-400">Treasurer</span>
+                </div>
+                <p class="text-gray-600">Managing financial oversight for a non-profit dedicated to increasing medical literacy in the community.</p>
+            </div>
+        </section>
+
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold px-2">Certifications</h2>
+            <div class="bento-card bg-indigo-600 text-white">
+                <ul class="space-y-4">
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-certificate text-indigo-200"></i>
+                        <span>Microsoft Office Specialist: Excel</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-project-diagram text-indigo-200"></i>
+                        <span>Project Management Certified</span>
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <i class="fas fa-database text-indigo-200"></i>
+                        <span>SAS Data Analytics & Programming</span>
+                    </li>
+                </ul>
+            </div>
+
+            <h2 class="text-2xl font-bold px-2 pt-4">Athletics</h2>
+            <div class="bento-card">
+                <div class="mb-4">
+                    <h3 class="font-bold text-gray-900">Soccer</h3>
+                    <p class="text-sm text-gray-500">Panther Creek JV Captain & MVP</p>
+                </div>
+                <div class="mb-2">
+                    <h3 class="font-bold text-gray-900">Cross Country</h3>
+                    <p class="text-sm text-gray-500">PR: 20:14 (5K) | 1st Place Amberley Sugar Rush</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="md:col-span-3">
+            <h2 class="text-2xl font-bold px-2 mb-6">Competitions & Awards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bento-card border-l-4 border-blue-500">
+                    <h4 class="font-bold">DECA States</h4>
+                    <p class="text-sm text-blue-600 font-bold mb-2">4th Place - IMCE</p>
+                    <p class="text-xs text-gray-500">Qualified for ICDC | 100/100 Presentation Score</p>
+                </div>
+                <div class="bento-card border-l-4 border-indigo-500">
+                    <h4 class="font-bold">FCCLA States</h4>
+                    <p class="text-sm text-indigo-600 font-bold mb-2">2nd Place - Prof. Presentation</p>
+                    <p class="text-xs text-gray-500">Qualified for National Leadership Conference</p>
+                </div>
+                <div class="bento-card border-l-4 border-green-500">
+                    <h4 class="font-bold">TSA States</h4>
+                    <p class="text-sm text-green-600 font-bold mb-2">3rd Place - On-Demand Video</p>
+                    <p class="text-xs text-gray-500">Qualified for Nationals</p>
+                </div>
+                <div class="bento-card border-l-4 border-yellow-500">
+                    <h4 class="font-bold">Wharton Investment</h4>
+                    <p class="text-sm text-yellow-600 font-bold mb-2">Portfolio Manager</p>
+                    <p class="text-xs text-gray-500">Managed $500k simulated portfolio & strategy report.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="md:col-span-3">
+            <h2 class="text-2xl font-bold px-2 mb-6">Community Service</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                <div class="bento-card">
+                    <h3 class="font-bold mb-2 flex items-center gap-2">
+                        <i class="fas fa-users text-blue-500"></i> Cary Teen Council
+                    </h3>
+                    <p class="text-gray-600">Active volunteer for Adopt-A-Highway, NC Food Bank, and Senior Games. Specialized in logistical support and event guidance.</p>
+                </div>
+                <div class="bento-card">
+                    <h3 class="font-bold mb-2 flex items-center gap-2">
+                        <i class="fas fa-heart text-red-500"></i> Ronald McDonald House
+                    </h3>
+                    <p class="text-gray-600">Social Media Manager (9th-10th). Coordinated pop-tab donation drives and facility organization.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 border-t border-gray-200">
+        <p class="text-gray-400 text-sm">© 2026 Armaan Dadhania. Built for the future.</p>
+    </footer>
+
+</body>
+</html>
