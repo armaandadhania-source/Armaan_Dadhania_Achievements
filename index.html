@@ -1,149 +1,455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Armaan Dadhania | Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        .bento-card { @apply bg-white p-6 rounded-3xl border border-gray-100 shadow-sm hover:shadow-md transition-all; }
-        .gradient-text { @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-indigo-500 font-bold; }
-        body { background-color: #f8fafc; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio | Panther Creek Class of 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0D1B2A;
+    --gold: #C9A84C;
+    --gold-light: #F0D48A;
+    --cream: #FAF7F0;
+    --muted: #6B7280;
+    --border: rgba(201,168,76,0.25);
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.25rem 4rem;
+    background: rgba(13,27,42,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.1rem; color: var(--gold); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a { text-decoration: none; color: var(--cream); opacity: 0.7; font-size: 0.85rem; letter-spacing: 0.04em; transition: opacity 0.2s, color 0.2s; }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 700px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gold); border: 0.5px solid var(--border);
+    padding: 0.35rem 0.9rem; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    line-height: 1.08;
+    margin-bottom: 1.25rem;
+    color: var(--cream);
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); }
+  .hero p { font-size: 1.05rem; line-height: 1.75; color: rgba(250,247,240,0.65); max-width: 520px; margin-bottom: 2.5rem; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy); border: none;
+    padding: 0.8rem 2rem; border-radius: 4px; font-size: 0.9rem; font-weight: 500;
+    cursor: pointer; letter-spacing: 0.02em; transition: background 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--cream); border: 0.5px solid rgba(250,247,240,0.3);
+    padding: 0.8rem 2rem; border-radius: 4px; font-size: 0.9rem;
+    cursor: pointer; letter-spacing: 0.02em; transition: border-color 0.2s, transform 0.15s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+
+  /* STATS ROW */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+    margin: 0 4rem;
+  }
+  .stat {
+    padding: 2rem 1.5rem; text-align: center;
+    border-right: 0.5px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 2.4rem; color: var(--gold); line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(250,247,240,0.45); }
+
+  /* SECTIONS */
+  section { padding: 5rem 4rem; }
+  .section-tag {
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 3rem;
+    color: var(--cream);
+  }
+
+  /* ACHIEVEMENTS */
+  .achievements { background: rgba(201,168,76,0.04); }
+  .achieve-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5px; }
+  .achieve-card {
+    background: rgba(13,27,42,0.9); padding: 2rem;
+    border: 0.5px solid var(--border);
+    position: relative; overflow: hidden;
+    transition: background 0.2s;
+  }
+  .achieve-card:hover { background: rgba(201,168,76,0.06); }
+  .achieve-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+    background: var(--gold); opacity: 0.6;
+  }
+  .achieve-rank {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .achieve-title { font-weight: 500; font-size: 1rem; margin-bottom: 0.35rem; }
+  .achieve-desc { font-size: 0.82rem; color: rgba(250,247,240,0.5); line-height: 1.6; }
+
+  /* LEADERSHIP */
+  .leadership-list { display: flex; flex-direction: column; gap: 0; }
+  .leader-item {
+    display: grid; grid-template-columns: 1fr 2fr 1fr;
+    align-items: start; gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .leader-item:first-child { border-top: 0.5px solid var(--border); }
+  .leader-org { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--gold); }
+  .leader-grade { font-size: 0.75rem; color: rgba(250,247,240,0.4); margin-top: 0.25rem; }
+  .leader-role { font-weight: 500; margin-bottom: 0.4rem; }
+  .leader-impact { font-size: 0.82rem; color: rgba(250,247,240,0.55); line-height: 1.65; }
+  .leader-tag-wrap { display: flex; justify-content: flex-end; }
+  .leader-tag {
+    display: inline-block; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 0.5px solid var(--border); color: var(--gold);
+    padding: 0.25rem 0.75rem; border-radius: 20px; white-space: nowrap;
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .cert-card {
+    border: 0.5px solid var(--border); border-radius: 2px;
+    padding: 1.5rem; transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--gold); }
+  .cert-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+  .cert-name { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.25rem; }
+  .cert-date { font-size: 0.75rem; color: rgba(250,247,240,0.4); }
+
+  /* SPORTS */
+  .sports-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+  .sport-card {
+    padding: 1.75rem;
+    border: 0.5px solid var(--border); border-radius: 2px;
+  }
+  .sport-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+  .sport-name { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--cream); margin-bottom: 0.4rem; }
+  .sport-detail { font-size: 0.82rem; color: rgba(250,247,240,0.5); line-height: 1.65; }
+
+  /* VOLUNTEERING */
+  .vol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .vol-card {
+    border: 0.5px solid var(--border); padding: 1.5rem; border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .vol-card:hover { border-color: var(--gold); }
+  .vol-date { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .vol-title { font-weight: 500; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .vol-desc { font-size: 0.8rem; color: rgba(250,247,240,0.5); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-name { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--gold); }
+  .footer-note { font-size: 0.8rem; color: rgba(250,247,240,0.3); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1rem; font-size: 0.78rem; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .stats { margin: 0; grid-template-columns: repeat(2, 1fr); }
+    section { padding: 3.5rem 1.5rem; }
+    .leader-item { grid-template-columns: 1fr; gap: 0.75rem; }
+    .leader-tag-wrap { justify-content: flex-start; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; padding: 2rem 1.5rem; }
+  }
+</style>
 </head>
-<body class="text-gray-800 font-sans">
+<body>
 
-    <header class="max-w-6xl mx-auto px-6 pt-20 pb-10 text-center">
-        <h1 class="text-5xl font-extrabold tracking-tight mb-4">Armaan <span class="gradient-text">Dadhania</span></h1>
-        <p class="text-xl text-gray-600 max-w-2xl mx-auto">
-            Aspiring Business Leader & Marketing Strategist. 
-            DECA ICDC Qualifier | JV Soccer Captain | Marketing Research & Economics Student.
-        </p>
-        <div class="mt-6 flex justify-center gap-4">
-            <span class="bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-sm font-medium">Cary, NC</span>
-            <span class="bg-indigo-100 text-indigo-700 px-4 py-1 rounded-full text-sm font-medium">Class of 2028</span>
-        </div>
-    </header>
+<nav>
+  <div class="nav-logo">Portfolio</div>
+  <div class="nav-links">
+    <a href="#achievements">Achievements</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#sports">Athletics</a>
+    <a href="#certs">Certifications</a>
+  </div>
+</nav>
 
-    <main class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6 pb-20">
-        
-        <section class="md:col-span-2 space-y-6">
-            <h2 class="text-2xl font-bold px-2">Leadership & Impact</h2>
-            
-            <div class="bento-card">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold text-blue-600">DECA</h3>
-                    <span class="text-sm font-semibold text-gray-400">Campaigns & Challenges Director</span>
-                </div>
-                <ul class="list-disc ml-5 space-y-2 text-gray-600">
-                    <li>Led workshops for 75+ students on competitive challenges.</li>
-                    <li>Orchestrated Freshmen Orientation 2025 to streamline member onboarding.</li>
-                    <li>Key presenter for the February Presentation Workshop.</li>
-                </ul>
-            </div>
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Panther Creek High School · Class of 2027</div>
+    <h1>Student.<br><em>Leader.</em><br>Competitor.</h1>
+    <p>Sophomore with a track record across business competitions, nonprofit leadership, athletics, and data analytics — driven by a passion for finance, strategy, and community impact.</p>
+    <div class="hero-ctas">
+      <a href="#achievements" class="btn-primary">View Achievements</a>
+      <a href="#leadership" class="btn-outline">Leadership Roles</a>
+    </div>
+  </div>
+</section>
 
-            <div class="bento-card">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold text-blue-600">Fly To The World</h3>
-                    <span class="text-sm font-semibold text-gray-400">Social Media Manager & Outreach</span>
-                </div>
-                <ul class="list-disc ml-5 space-y-2 text-gray-600">
-                    <li>Managed presence for 2,700+ followers.</li>
-                    <li>Hosted virtual tax seminars for students in Brooklyn, NY.</li>
-                </ul>
-            </div>
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">4th</div>
+    <div class="stat-label">DECA States IMCE</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2nd</div>
+    <div class="stat-label">FCCLA States</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3rd</div>
+    <div class="stat-label">TSA States Video</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+</div>
 
-            <div class="bento-card">
-                <div class="flex justify-between items-start mb-4">
-                    <h3 class="text-xl font-bold text-blue-600">Theramed</h3>
-                    <span class="text-sm font-semibold text-gray-400">Treasurer</span>
-                </div>
-                <p class="text-gray-600">Managing financial oversight for a non-profit dedicated to increasing medical literacy in the community.</p>
-            </div>
-        </section>
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+  <div class="section-tag">Competitions</div>
+  <div class="section-title">Academic Achievements</div>
+  <div class="achieve-grid">
+    <div class="achieve-card">
+      <div class="achieve-rank">DECA States 2026 · 4th Place</div>
+      <div class="achieve-title">Integrated Marketing Campaign — Event</div>
+      <div class="achieve-desc">4th out of 43 competitors. Scored 100 on presentation, 85 on individual test, 89 on team test. Qualified for ICDC.</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-rank">FCCLA States 2026 · 2nd Place</div>
+      <div class="achieve-title">Professional Presentation Level 2</div>
+      <div class="achieve-desc">2nd place at state level. Qualified for National Leadership Conference (NLC).</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-rank">TSA States 2025 · 3rd Place</div>
+      <div class="achieve-title">On-Demand Video</div>
+      <div class="achieve-desc">3rd out of 25 teams. Qualified for TSA Nationals.</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-rank">DECA Districts 2024 · Qualified</div>
+      <div class="achieve-title">Marketing Communications</div>
+      <div class="achieve-desc">Scored 78 on exam and 87 on roleplay. Qualified for State Conference freshman year.</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-rank">Wharton UPenn · Investment Competition</div>
+      <div class="achieve-title">Simulated Portfolio Management</div>
+      <div class="achieve-desc">Managed a $500K simulated portfolio with a 4-person team. Authored a full investment report covering each position.</div>
+    </div>
+    <div class="achieve-card">
+      <div class="achieve-rank">Stevens Competition 2026 · 450 Competitors</div>
+      <div class="achieve-title">Stock Investing Competition</div>
+      <div class="achieve-desc">Managed a $1M simulated portfolio competing against 450 students nationally.</div>
+    </div>
+  </div>
+</section>
 
-        <section class="space-y-6">
-            <h2 class="text-2xl font-bold px-2">Certifications</h2>
-            <div class="bento-card bg-indigo-600 text-white">
-                <ul class="space-y-4">
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-certificate text-indigo-200"></i>
-                        <span>Microsoft Office Specialist: Excel</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-project-diagram text-indigo-200"></i>
-                        <span>Project Management Certified</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-database text-indigo-200"></i>
-                        <span>SAS Data Analytics & Programming</span>
-                    </li>
-                </ul>
-            </div>
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-tag">Clubs & Organizations</div>
+  <div class="section-title">Leadership Roles</div>
+  <div class="leadership-list">
+    <div class="leader-item">
+      <div>
+        <div class="leader-org">DECA</div>
+        <div class="leader-grade">10th Grade</div>
+      </div>
+      <div>
+        <div class="leader-role">Campaigns & Challenges Director</div>
+        <div class="leader-impact">Led workshops on DECA Challenges for 75+ students at the October 2025 workshop. Ran freshman orientation in August 2025. Assisted with presentation workshop on February 19th.</div>
+      </div>
+      <div class="leader-tag-wrap"><span class="leader-tag">Board</span></div>
+    </div>
+    <div class="leader-item">
+      <div>
+        <div class="leader-org">Fly To The World</div>
+        <div class="leader-grade">10th Grade</div>
+      </div>
+      <div>
+        <div class="leader-role">Social Media Manager & Outreach</div>
+        <div class="leader-impact">Managed @FlyToTheWorld with 2,700 followers. Led financial literacy workshops. Hosted a 1-hour virtual Zoom seminar on taxes for Brooklyn, NY students (March 2026).</div>
+      </div>
+      <div class="leader-tag-wrap"><span class="leader-tag">Nonprofit</span></div>
+    </div>
+    <div class="leader-item">
+      <div>
+        <div class="leader-org">Theramed</div>
+        <div class="leader-grade">10th Grade</div>
+      </div>
+      <div>
+        <div class="leader-role">Treasurer</div>
+        <div class="leader-impact">Managed finances for a nonprofit focused on medical literacy and health education outreach.</div>
+      </div>
+      <div class="leader-tag-wrap"><span class="leader-tag">Nonprofit</span></div>
+    </div>
+    <div class="leader-item">
+      <div>
+        <div class="leader-org">FCCLA</div>
+        <div class="leader-grade">Sophomore</div>
+      </div>
+      <div>
+        <div class="leader-role">Recruitment Executive Board Member</div>
+        <div class="leader-impact">Grew FCCLA membership. Led workshops during Smart Lunch meetings including a Financial Literacy Workshop in February 2025.</div>
+      </div>
+      <div class="leader-tag-wrap"><span class="leader-tag">Board</span></div>
+    </div>
+    <div class="leader-item">
+      <div>
+        <div class="leader-org">Ronald McDonald House</div>
+        <div class="leader-grade">9th–10th Grade</div>
+      </div>
+      <div>
+        <div class="leader-role">Social Media Manager</div>
+        <div class="leader-impact">Increased social media presence for RMHC. Photographed events and organized a pop tab donation drive in December 2024.</div>
+      </div>
+      <div class="leader-tag-wrap"><span class="leader-tag">Nonprofit</span></div>
+    </div>
+  </div>
+</section>
 
-            <h2 class="text-2xl font-bold px-2 pt-4">Athletics</h2>
-            <div class="bento-card">
-                <div class="mb-4">
-                    <h3 class="font-bold text-gray-900">Soccer</h3>
-                    <p class="text-sm text-gray-500">Panther Creek JV Captain & MVP</p>
-                </div>
-                <div class="mb-2">
-                    <h3 class="font-bold text-gray-900">Cross Country</h3>
-                    <p class="text-sm text-gray-500">PR: 20:14 (5K) | 1st Place Amberley Sugar Rush</p>
-                </div>
-            </div>
-        </section>
+<!-- VOLUNTEERING -->
+<section style="background: rgba(201,168,76,0.03);" id="volunteering">
+  <div class="section-tag">Community Service</div>
+  <div class="section-title">Volunteering</div>
+  <div class="vol-grid">
+    <div class="vol-card">
+      <div class="vol-date">Aug 2024</div>
+      <div class="vol-title">Adopt-A-Highway Cleanup</div>
+      <div class="vol-desc">Cleaned sidewalks and streets around Cary as part of a Cary Teen Council community cleanup event. 2 hours.</div>
+    </div>
+    <div class="vol-card">
+      <div class="vol-date">Oct 2024</div>
+      <div class="vol-title">Central & Eastern NC Food Bank</div>
+      <div class="vol-desc">Handled and sorted potatoes to support regional food distribution efforts. 3 hours.</div>
+    </div>
+    <div class="vol-card">
+      <div class="vol-date">Oct 2024</div>
+      <div class="vol-title">NC Senior Games — Pickleball</div>
+      <div class="vol-desc">Helped set up and prepare pickleball courts at Cary Tennis Park for Senior Games competitors. 3 hours.</div>
+    </div>
+    <div class="vol-card">
+      <div class="vol-date">Oct 2024</div>
+      <div class="vol-title">Haunted Walk Guides</div>
+      <div class="vol-desc">Guided groups of 4–10 visitors through a haunted maze as part of a Cary Teen Council Halloween event. 4 hours.</div>
+    </div>
+    <div class="vol-card">
+      <div class="vol-date">Mar 2025</div>
+      <div class="vol-title">Tobacco Trail Race Support</div>
+      <div class="vol-desc">Provided water and assistance to runners along the Tobacco Trail race route. 2 hours.</div>
+    </div>
+    <div class="vol-card">
+      <div class="vol-date">Nov 2024</div>
+      <div class="vol-title">RMHC Chapel Hill Volunteer Visit</div>
+      <div class="vol-desc">Cleaned and organized the garage at Ronald McDonald House Chapel Hill. 3 hours.</div>
+    </div>
+  </div>
+</section>
 
-        <section class="md:col-span-3">
-            <h2 class="text-2xl font-bold px-2 mb-6">Competitions & Awards</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bento-card border-l-4 border-blue-500">
-                    <h4 class="font-bold">DECA States</h4>
-                    <p class="text-sm text-blue-600 font-bold mb-2">4th Place - IMCE</p>
-                    <p class="text-xs text-gray-500">Qualified for ICDC | 100/100 Presentation Score</p>
-                </div>
-                <div class="bento-card border-l-4 border-indigo-500">
-                    <h4 class="font-bold">FCCLA States</h4>
-                    <p class="text-sm text-indigo-600 font-bold mb-2">2nd Place - Prof. Presentation</p>
-                    <p class="text-xs text-gray-500">Qualified for National Leadership Conference</p>
-                </div>
-                <div class="bento-card border-l-4 border-green-500">
-                    <h4 class="font-bold">TSA States</h4>
-                    <p class="text-sm text-green-600 font-bold mb-2">3rd Place - On-Demand Video</p>
-                    <p class="text-xs text-gray-500">Qualified for Nationals</p>
-                </div>
-                <div class="bento-card border-l-4 border-yellow-500">
-                    <h4 class="font-bold">Wharton Investment</h4>
-                    <p class="text-sm text-yellow-600 font-bold mb-2">Portfolio Manager</p>
-                    <p class="text-xs text-gray-500">Managed $500k simulated portfolio & strategy report.</p>
-                </div>
-            </div>
-        </section>
+<!-- SPORTS -->
+<section id="sports">
+  <div class="section-tag">Athletics</div>
+  <div class="section-title">Sports & Fitness</div>
+  <div class="sports-grid">
+    <div class="sport-card">
+      <div class="sport-emoji">⚽</div>
+      <div class="sport-name">Soccer</div>
+      <div class="sport-detail">
+        Panther Creek JV — Team Captain &amp; Named MVP (2025–26)<br>
+        NPL South NCFC — Team Member (2025–26)<br>
+        Gold South Soccer (2024–25)
+      </div>
+    </div>
+    <div class="sport-card">
+      <div class="sport-emoji">🏃</div>
+      <div class="sport-name">Cross Country</div>
+      <div class="sport-detail">
+        Friday Night Lights 5K — 20:14 (Kernersville)<br>
+        Greensboro XC 5K — 20:38, 24th place<br>
+        Amberley Sugar Rush 3-Mile — 1st place out of 64 runners
+      </div>
+    </div>
+  </div>
+</section>
 
-        <section class="md:col-span-3">
-            <h2 class="text-2xl font-bold px-2 mb-6">Community Service</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                <div class="bento-card">
-                    <h3 class="font-bold mb-2 flex items-center gap-2">
-                        <i class="fas fa-users text-blue-500"></i> Cary Teen Council
-                    </h3>
-                    <p class="text-gray-600">Active volunteer for Adopt-A-Highway, NC Food Bank, and Senior Games. Specialized in logistical support and event guidance.</p>
-                </div>
-                <div class="bento-card">
-                    <h3 class="font-bold mb-2 flex items-center gap-2">
-                        <i class="fas fa-heart text-red-500"></i> Ronald McDonald House
-                    </h3>
-                    <p class="text-gray-600">Social Media Manager (9th-10th). Coordinated pop-tab donation drives and facility organization.</p>
-                </div>
-            </div>
-        </section>
+<!-- CERTIFICATIONS -->
+<section id="certs" style="background: rgba(201,168,76,0.03);">
+  <div class="section-tag">Professional Development</div>
+  <div class="section-title">Certifications</div>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div class="cert-name">Project Management Certified</div>
+      <div class="cert-date">May 2025 · Project Management II Honors</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📈</div>
+      <div class="cert-name">SAS Data Analytics I</div>
+      <div class="cert-date">July 2025 · 1-Week Intensive Course</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💻</div>
+      <div class="cert-name">SAS Programming I</div>
+      <div class="cert-date">July 2025 · 1-Week Intensive Course</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">📗</div>
+      <div class="cert-name">Microsoft Associates Excel</div>
+      <div class="cert-date">March 2026</div>
+    </div>
+  </div>
+</section>
 
-    </main>
-
-    <footer class="text-center py-10 border-t border-gray-200">
-        <p class="text-gray-400 text-sm">© 2026 Armaan Dadhania. Built for the future.</p>
-    </footer>
+<footer>
+  <div class="footer-name">Portfolio · Class of 2027</div>
+  <div class="footer-note">Panther Creek High School · Cary, NC</div>
+</footer>
 
 </body>
 </html>
